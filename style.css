@@ -1,0 +1,470 @@
+/* ==========================================================================
+   Fridas Möbel & Byggnadsvård – gemensam stilmall
+   Färger och formspråk är hämtade ur logotypen:
+   skogsgrön "tryckfärg", krämvitt papper, dubbla ringar,
+   ett spröjsat fönster och små lövornament.
+   ========================================================================== */
+
+:root {
+  /* Huvudfärger (ur logotypen) */
+  --gron: #3b5229;        /* logotypens grön */
+  --gron-mork: #2a3a1d;   /* sidfot, hover */
+  --gron-mellan: #566c40; /* sekundär grön */
+  --kram: #faf8ec;        /* logotypens bakgrund = sidans papper */
+  --lera: #b08d57;        /* lera/linolja – liten varm accent (dekor, fokusram) */
+  --lera-text: #7d5f2c;   /* mörkare lera för små texter, klarar kontrastkrav */
+
+  /* Neutrala toner */
+  --linne: #f2eedb;
+  --salvia: #e4e8d3;
+  --text: #1f2918;
+  --text-mjuk: #4a5340;
+  --linje: rgba(59, 82, 41, 0.28);
+
+  /* Typsnitt – bara system-/webbsäkra typsnitt */
+  --rubrik: "Bookman Old Style", Bookman, "URW Bookman", "URW Bookman L",
+            "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --brod: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, sans-serif;
+
+  --max: 72rem;
+  --smal: 44rem;
+  --radie: 3px;
+  --skugga: 0 1px 0 rgba(31, 41, 24, 0.06), 0 8px 24px -12px rgba(31, 41, 24, 0.25);
+
+  /* Lövornament, ritat efter logotypens kvistar */
+  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cg fill='%233b5229'%3E%3Crect x='0' y='11' width='40' height='2' rx='1'/%3E%3Crect x='80' y='11' width='40' height='2' rx='1'/%3E%3Cpath d='M60 3c3.5 3.5 3.5 14.5 0 18c-3.5-3.5-3.5-14.5 0-18z'/%3E%3Cpath d='M42 12c4-6 10-8 13.5-7c-1 4.5-7.5 8-13.5 7z'/%3E%3Cpath d='M42 12c4 6 10 8 13.5 7c-1-4.5-7.5-8-13.5-7z'/%3E%3Cpath d='M78 12c-4-6-10-8-13.5-7c1 4.5 7.5 8 13.5 7z'/%3E%3Cpath d='M78 12c-4 6-10 8-13.5 7c1-4.5-7.5-8-13.5-7z'/%3E%3C/g%3E%3C/svg%3E");
+  --ornament-ljus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cg fill='%23faf8ec'%3E%3Crect x='0' y='11' width='40' height='2' rx='1'/%3E%3Crect x='80' y='11' width='40' height='2' rx='1'/%3E%3Cpath d='M60 3c3.5 3.5 3.5 14.5 0 18c-3.5-3.5-3.5-14.5 0-18z'/%3E%3Cpath d='M42 12c4-6 10-8 13.5-7c-1 4.5-7.5 8-13.5 7z'/%3E%3Cpath d='M42 12c4 6 10 8 13.5 7c-1-4.5-7.5-8-13.5-7z'/%3E%3Cpath d='M78 12c-4-6-10-8-13.5-7c1 4.5 7.5 8 13.5 7z'/%3E%3Cpath d='M78 12c-4 6-10 8-13.5 7c1-4.5-7.5-8-13.5-7z'/%3E%3C/g%3E%3C/svg%3E");
+  /* Glasreflexer som i logotypens fönster */
+  --glas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%233b5229' stroke-width='1.6' stroke-linecap='round' opacity='.35'%3E%3Cpath d='M14 18L26 6'/%3E%3Cpath d='M20 20L30 10'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Grund ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--kram);
+  color: var(--text);
+  font-family: var(--brod);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--rubrik);
+  color: var(--gron);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 0.6em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.3rem); }
+h3 { font-size: 1.35rem; }
+
+p, ul, ol { margin: 0 0 1.1em; }
+p { text-wrap: pretty; }
+
+a { color: var(--gron); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--gron-mork); text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--lera-text); outline-offset: 3px; border-radius: 2px; }
+
+.hoppa {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--gron); color: var(--kram); padding: 0.6rem 1rem; border-radius: var(--radie);
+}
+.hoppa:focus { top: 1rem; }
+
+.visuellt-dold {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.behallare { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: 1.25rem; }
+.behallare-smal { max-width: var(--smal); }
+
+/* Liten etikett i versaler – som texten i logotypens båge */
+.etikett {
+  display: inline-block;
+  font-family: var(--rubrik);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gron-mellan);
+  margin-bottom: 0.9rem;
+}
+
+.ornament {
+  display: block; width: 7.5rem; height: 1.5rem; margin: 0 0 1.25rem;
+  background: var(--ornament) center / contain no-repeat;
+}
+.centrerad .ornament, .ornament-mitt { margin-inline: auto; }
+.centrerad { text-align: center; }
+
+.ingress { font-size: 1.2rem; color: var(--text-mjuk); max-width: 40rem; }
+.centrerad .ingress { margin-inline: auto; }
+
+/* ---------- Knappar ---------- */
+
+.knapp {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0.7rem 1.4rem;
+  font-family: var(--rubrik); font-weight: 700; font-size: 1rem;
+  text-decoration: none; border-radius: 2rem; border: 2px solid var(--gron);
+  background: var(--gron); color: var(--kram);
+  transition: background-color 0.15s, color 0.15s;
+}
+.knapp:hover { background: var(--gron-mork); border-color: var(--gron-mork); color: var(--kram); }
+.knapp-kontur { background: transparent; color: var(--gron); }
+.knapp-kontur:hover { background: var(--gron); color: var(--kram); }
+.knapp-ljus { background: var(--kram); color: var(--gron); border-color: var(--kram); }
+.knapp-ljus:hover { background: transparent; color: var(--kram); border-color: var(--kram); }
+.knappar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.centrerad .knappar { justify-content: center; }
+
+/* ---------- Sidhuvud ---------- */
+
+.sidhuvud {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(250, 248, 236, 0.96);
+  border-bottom: 1px solid var(--linje);
+  box-shadow: 0 1px 0 var(--kram), 0 2px 0 var(--linje); /* dubbel linje */
+}
+@supports (backdrop-filter: blur(6px)) {
+  .sidhuvud { background: rgba(250, 248, 236, 0.88); backdrop-filter: blur(6px); }
+}
+.sidhuvud-inre {
+  max-width: var(--max); margin-inline: auto; padding: 0.55rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+
+.varumarke { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--gron); }
+.varumarke img { width: 3.4rem; height: 3.4rem; }
+.varumarke-text { display: flex; flex-direction: column; line-height: 1.05; }
+.varumarke-namn { font-family: var(--rubrik); font-weight: 700; font-size: 1.45rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.varumarke-under { font-family: var(--rubrik); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gron-mellan); }
+
+.huvudmeny ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; }
+.huvudmeny a {
+  display: block; padding: 0.55rem 0.75rem; text-decoration: none;
+  font-family: var(--rubrik); font-weight: 700; font-size: 0.98rem; color: var(--gron);
+  border-radius: 2rem;
+}
+.huvudmeny a:hover { background: var(--salvia); }
+.huvudmeny a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+.huvudmeny a.meny-kontakt { background: var(--gron); color: var(--kram); padding-inline: 1.1rem; margin-left: 0.35rem; }
+.huvudmeny a.meny-kontakt:hover { background: var(--gron-mork); }
+
+.menyknapp {
+  display: none; align-items: center; gap: 0.55rem;
+  min-height: 2.75rem; padding: 0.4rem 0.9rem;
+  font: 700 0.95rem var(--rubrik); color: var(--gron);
+  background: transparent; border: 2px solid var(--gron); border-radius: 2rem; cursor: pointer;
+}
+.menyknapp-streck, .menyknapp-streck::before, .menyknapp-streck::after {
+  display: block; width: 1.2rem; height: 2px; background: currentColor; border-radius: 2px;
+  transition: transform 0.2s;
+}
+.menyknapp-streck { position: relative; }
+.menyknapp-streck::before, .menyknapp-streck::after { content: ""; position: absolute; left: 0; }
+.menyknapp-streck::before { top: -6px; }
+.menyknapp-streck::after { top: 6px; }
+.menyknapp[aria-expanded="true"] .menyknapp-streck { background: transparent; }
+.menyknapp[aria-expanded="true"] .menyknapp-streck::before { transform: translateY(6px) rotate(45deg); }
+.menyknapp[aria-expanded="true"] .menyknapp-streck::after { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 60rem) {
+  .js .menyknapp { display: inline-flex; }
+  .sidhuvud-inre { flex-wrap: wrap; }
+  .huvudmeny { width: 100%; }
+  .huvudmeny ul { flex-wrap: wrap; justify-content: center; padding-bottom: 0.5rem; }
+  .js .huvudmeny { display: none; }
+  .js .huvudmeny.oppen { display: block; }
+  .js .huvudmeny ul { flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem 0 1rem; }
+  .js .huvudmeny li + li { border-top: 1px solid var(--linje); }
+  .js .huvudmeny a { padding: 0.9rem 0.5rem; border-radius: 0; font-size: 1.1rem; }
+  .js .huvudmeny a.meny-kontakt { margin: 0.75rem 0 0; text-align: center; border-radius: 2rem; }
+}
+@media (max-width: 26rem) {
+  .varumarke { gap: 0.5rem; }
+  .varumarke img { width: 2.9rem; height: 2.9rem; }
+  .varumarke-namn { font-size: 1.25rem; }
+  .varumarke-under { font-size: 0.6rem; letter-spacing: 0.08em; }
+}
+@media (max-width: 21rem) {
+  .varumarke-under { display: none; }
+}
+
+/* ---------- Sektioner ---------- */
+
+.sektion { padding-block: clamp(3.5rem, 2rem + 6vw, 6.5rem); }
+.sektion-salvia { background: var(--salvia); }
+.sektion-linne { background: var(--linne); }
+.sektion-gron { background: var(--gron); color: var(--kram); }
+.sektion-gron h2, .sektion-gron h3 { color: var(--kram); }
+.sektion-gron .etikett { color: #d7dfc4; }
+.sektion-gron .ornament { background-image: var(--ornament-ljus); }
+.sektion-gron a:not(.knapp) { color: var(--kram); }
+
+/* Dubbla linjer mellan sektioner – som logotypens dubbla ring */
+.dubbel-linje { border-top: 2px solid var(--gron); position: relative; }
+.dubbel-linje::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 1px solid var(--gron);
+}
+
+/* ---------- Startsidans hero ---------- */
+
+.hero { padding-block: clamp(2.5rem, 1rem + 6vw, 5.5rem) clamp(3rem, 1rem + 6vw, 6rem); overflow: hidden; }
+.hero-inre { display: grid; gap: 2.5rem; align-items: center; }
+.hero h1 { max-width: 18ch; }
+.hero .ingress { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); }
+
+.emblem {
+  position: relative; justify-self: center;
+  width: min(22rem, 66vw); aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--salvia);
+  display: grid; place-items: center;
+  box-shadow: 0 0 0 6px var(--kram), 0 0 0 8px var(--gron), 0 0 0 14px var(--kram), 0 0 0 15px var(--gron);
+}
+.emblem img { width: 82%; height: auto; }
+
+@media (min-width: 52rem) {
+  .hero-inre { grid-template-columns: 1.25fr 1fr; gap: 3rem; }
+  .emblem { justify-self: end; }
+}
+
+/* ---------- Tjänster som ett spröjsat fönster ---------- */
+
+.fonster { margin-top: 2.5rem; }
+.fonster-ram {
+  display: grid; gap: 12px; padding: 12px;
+  background: var(--gron);
+  border-radius: var(--radie) var(--radie) 0 0;
+  box-shadow: var(--skugga);
+}
+.fonster-bank {   /* fönsterbänken i logotypen */
+  height: 14px; margin-inline: -10px;
+  background: var(--gron); border-radius: 2px;
+  box-shadow: 0 6px 0 -3px var(--gron-mork);
+}
+@media (min-width: 46rem) {
+  .fonster-ram { grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px; }
+}
+
+.ruta {
+  position: relative;
+  background: var(--kram) var(--glas) right 0.6rem top 0.6rem / 2.6rem no-repeat;
+  padding: 1.75rem 1.6rem 1.6rem;
+  display: flex; flex-direction: column;
+  box-shadow: inset 0 0 0 1px var(--linje);
+  transition: background-color 0.15s;
+}
+.ruta:hover { background-color: #fffdf3; }
+.ruta:focus-within { box-shadow: inset 0 0 0 3px var(--lera-text); }
+.ruta h3 a:focus-visible { outline: none; }
+.ruta h3 { margin-bottom: 0.45rem; padding-right: 2.5rem; }
+.ruta h3 a { text-decoration: none; }
+.ruta h3 a::after { content: ""; position: absolute; inset: 0; } /* hela rutan klickbar */
+.ruta p { color: var(--text-mjuk); margin-bottom: 1.1rem; }
+.ruta-mer { margin-top: auto; font-family: var(--rubrik); font-weight: 700; color: var(--gron); }
+.ruta:hover .ruta-mer { text-decoration: underline; }
+.ruta-nummer {
+  font-family: var(--rubrik); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em;
+  color: var(--lera-text); text-transform: uppercase; margin-bottom: 0.4rem;
+}
+
+/* ---------- Värderingar ---------- */
+
+.tre-kolumner { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+@media (min-width: 46rem) { .tre-kolumner { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+
+.varde { text-align: center; padding: 0 0.5rem; }
+.varde-ikon {
+  width: 4.5rem; height: 4.5rem; margin: 0 auto 1rem; border-radius: 50%;
+  display: grid; place-items: center; color: var(--gron);
+  box-shadow: inset 0 0 0 2px var(--gron), inset 0 0 0 5px var(--kram), inset 0 0 0 6px var(--gron);
+  background: var(--kram);
+}
+.varde-ikon svg { width: 2rem; height: 2rem; }
+.varde h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+.varde p { color: var(--text-mjuk); margin: 0; }
+
+/* ---------- Presentation ---------- */
+
+.presentation { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 52rem) { .presentation { grid-template-columns: 1fr 1.4fr; gap: 4rem; } }
+
+.citatram {
+  position: relative; padding: 2.5rem 2rem; text-align: center;
+  background: var(--kram); border: 2px solid var(--gron);
+  outline: 1px solid var(--gron); outline-offset: 5px; margin: 6px;
+}
+.citatram p {
+  font-family: var(--rubrik); font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+  line-height: 1.35; color: var(--gron); margin: 0;
+}
+.citatram .ornament { margin: 1.25rem auto 0; }
+
+/* ---------- Instagram ---------- */
+
+.instagram-ruta { text-align: center; }
+
+/* ---------- Uppmaning (CTA) ---------- */
+
+.uppmaning { text-align: center; }
+.uppmaning h2 { max-width: 24ch; margin-inline: auto; }
+.uppmaning p { max-width: 36rem; margin-inline: auto; }
+.uppmaning .knappar, .instagram-ruta .knappar, .enkel-sida .knappar { justify-content: center; }
+.uppmaning-kontakt { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; margin-top: 1.5rem; font-family: var(--rubrik); font-weight: 700; }
+
+/* ---------- Undersidor ---------- */
+
+.sidtopp {
+  position: relative;
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) clamp(2rem, 1rem + 3vw, 3.5rem);
+  background: var(--salvia);
+  border-bottom: 2px solid var(--gron);
+}
+.sidtopp::after { /* dubbel linje som logotypens ring */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; border-top: 1px solid var(--gron);
+}
+.sidtopp h1 { max-width: 22ch; }
+.sidtopp .ingress { margin-bottom: 0; }
+
+.brodsmulor { font-size: 0.9rem; margin-bottom: 1.25rem; color: var(--text-mjuk); }
+.brodsmulor ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.brodsmulor a { display: inline-block; padding: 0.2rem 0; }
+.brodsmulor li + li::before { content: "›"; margin-right: 0.35rem; color: var(--gron-mellan); }
+
+.textblock { max-width: var(--smal); }
+.textblock h2 { margin-top: 0.2em; }
+.textblock h3 { margin-top: 1.6em; }
+
+.tva-kolumner { display: grid; gap: 2.5rem; }
+@media (min-width: 52rem) { .tva-kolumner { grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: start; } }
+
+/* Lista med små löv som punkter */
+.lovlista { list-style: none; padding: 0; }
+.lovlista li { position: relative; padding-left: 2rem; margin-bottom: 0.85rem; }
+.lovlista li::before {
+  content: ""; position: absolute; left: 0; top: 0.35em; width: 1.1rem; height: 1.1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%233b5229' d='M2 10c5-8 13-9 16-8c-1 6-8 13-16 8z'/%3E%3Cpath d='M3 17c4-4 7-7 11-11' stroke='%23faf8ec' stroke-width='1.3' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.lovlista strong { color: var(--gron); }
+
+/* Faktaruta – en fönsterruta i liten skala */
+.faktaruta {
+  background: var(--kram); border: 10px solid var(--gron); padding: 1.6rem 1.5rem;
+  box-shadow: inset 0 0 0 1px var(--linje), var(--skugga);
+}
+.faktaruta h2, .faktaruta h3 { font-size: 1.25rem; }
+.faktaruta p:last-child, .faktaruta ul:last-child, .faktaruta dl:last-child { margin-bottom: 0; }
+.faktaruta dt { font-family: var(--rubrik); font-weight: 700; color: var(--gron); }
+.faktaruta dd { margin: 0 0 0.9rem; color: var(--text-mjuk); }
+
+/* Arbetsgång – numrerade steg i små emblem */
+.steg { list-style: none; padding: 0; margin: 2rem 0 0; counter-reset: steg; display: grid; gap: 1.25rem; }
+@media (min-width: 46rem) { .steg { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2rem; } }
+.steg li {
+  counter-increment: steg; position: relative; box-shadow: 0 2px 0 rgba(31, 41, 24, 0.04);
+  padding: 1.25rem 1.25rem 1.25rem 4.75rem; background: var(--kram);
+  border: 1px solid var(--linje); border-radius: var(--radie);
+}
+.steg li::before {
+  content: counter(steg);
+  position: absolute; left: 1.1rem; top: 1.1rem;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--rubrik); font-weight: 700; font-size: 1.15rem;
+  color: var(--kram); background: var(--gron);
+  box-shadow: 0 0 0 3px var(--kram), 0 0 0 4px var(--gron);
+}
+.steg h3 { font-size: 1.12rem; margin-bottom: 0.3rem; }
+.steg p { margin: 0; color: var(--text-mjuk); }
+
+/* Korslänkar till andra tjänster */
+.andra-tjanster { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.75rem; }
+@media (min-width: 46rem) { .andra-tjanster { grid-template-columns: repeat(3, 1fr); } }
+.andra-tjanster a {
+  display: block; height: 100%; padding: 1rem 1.2rem; text-decoration: none;
+  font-family: var(--rubrik); font-weight: 700;
+  background: var(--kram); border: 2px solid var(--gron); border-radius: var(--radie);
+}
+.andra-tjanster a:hover { background: var(--gron); color: var(--kram); }
+
+/* ---------- Kontakt ---------- */
+
+.kontaktnat { display: grid; gap: 2.5rem; }
+@media (min-width: 56rem) { .kontaktnat { grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: start; } }
+
+.kontaktlista { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.kontaktlista li { padding: 0.85rem 0; border-bottom: 1px solid var(--linje); }
+.kontaktlista li:first-child { border-top: 1px solid var(--linje); }
+.kontaktlista .etikett { display: block; margin: 0 0 0.15rem; font-size: 0.75rem; }
+.kontaktlista a { font-family: var(--rubrik); font-weight: 700; font-size: 1.2rem; word-break: break-word; }
+
+.formular { background: var(--kram); padding: clamp(1.25rem, 1rem + 2vw, 2.25rem); border: 2px solid var(--gron); outline: 1px solid var(--gron); outline-offset: 5px; margin: 6px; }
+.formular fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.falt { margin-bottom: 1.15rem; }
+.formular-hjalp { color: var(--text-mjuk); font-size: 0.95rem; margin-bottom: 1.25rem; }
+.falt label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+.falt .frivilligt { font-weight: 400; color: var(--text-mjuk); }
+.falt input, .falt textarea {
+  width: 100%; font: inherit; color: var(--text);
+  padding: 0.75rem 0.85rem; background: #fff;
+  border: 1px solid #8b9378; border-radius: var(--radie);
+}
+.falt textarea { min-height: 9rem; resize: vertical; }
+.falt input:focus, .falt textarea:focus { outline: 3px solid var(--lera-text); outline-offset: 1px; border-color: var(--gron); }
+.honung { position: absolute; left: -9999px; }
+.formular button[disabled], .formular fieldset[disabled] button { opacity: 0.55; cursor: not-allowed; }
+.formular fieldset[disabled] input, .formular fieldset[disabled] textarea { background: var(--linne); }
+
+.meddelande { padding: 1rem 1.1rem; border-radius: var(--radie); margin-bottom: 1.25rem; }
+.meddelande[hidden] { display: none; }
+.meddelande-info { background: var(--salvia); border-left: 5px solid var(--gron); }
+.meddelande-fel { background: #f6e3dc; border-left: 5px solid #8f2f17; color: #5e1d0d; }
+.meddelande p:last-child { margin: 0; }
+
+/* ---------- Tack / 404 ---------- */
+
+.enkel-sida { min-height: 55vh; display: grid; place-items: center; text-align: center; }
+.enkel-sida .emblem { width: min(12rem, 50vw); margin: 0 auto 2.5rem; }
+
+/* ---------- Sidfot ---------- */
+
+.sidfot { background: var(--gron-mork); color: #e9ecdc; font-size: 0.98rem; }
+.sidfot a { color: var(--kram); }
+.sidfot-inre { max-width: var(--max); margin-inline: auto; padding: 3.5rem 1.25rem 2.5rem; display: grid; gap: 2.25rem; }
+@media (min-width: 46rem) { .sidfot-inre { grid-template-columns: 1.3fr 1fr 1fr; } }
+.sidfot-marke img { width: 7rem; height: 7rem; margin-bottom: 1rem; }
+.sidfot-marke p { max-width: 22rem; }
+.sidfot-rubrik { font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; color: #d7dfc4; margin-bottom: 0.9rem; }
+.sidfot ul { list-style: none; padding: 0; margin: 0; }
+.sidfot li { margin-bottom: 0.2rem; }
+.sidfot li a { display: inline-block; padding: 0.3rem 0; }  /* större tryckyta på mobil */
+.sidfot-botten { border-top: 1px solid rgba(250, 248, 236, 0.2); }
+.sidfot-botten p { max-width: var(--max); margin: 0 auto; padding: 1.1rem 1.25rem; font-size: 0.88rem; color: #c9d0b8; }
+
+/* ---------- Utskrift och rörelse ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+@media print {
+  .sidhuvud, .menyknapp, .instagram, .formular { display: none; }
+  body { background: #fff; }
+}
